@@ -95,6 +95,13 @@ if ($studentstep) {
                 ['class' => 'tl-card tl-method-card tl-card-disabled', 'aria-disabled' => 'true']);
         }
     }
+    // Keep the original Moodle credential route available to learners enrolled
+    // before the new sign-in methods were introduced.
+    $legacyurl = new moodle_url('/local/tlentry/oldlogin.php');
+    echo html_writer::link($legacyurl,
+        html_writer::tag('span', 'Username & password', ['class' => 'tl-card-title']) .
+        html_writer::tag('span', 'For learners who enrolled using the original method', ['class' => 'tl-card-desc']),
+        ['class' => 'tl-card tl-method-card tl-legacy-method']);
     echo html_writer::end_div();
     echo html_writer::link(new moodle_url('/local/tlentry/index.php'), get_string('back', 'local_tlentry'), ['class' => 'tl-back']);
 } else {
