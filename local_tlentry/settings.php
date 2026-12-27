@@ -11,7 +11,7 @@ if ($hassiteconfig) {
     $settings->add(new admin_setting_configpasswordunmask('local_tlentry/clerksecretkey', 'Clerk secret key', 'Clerk Backend API secret key. Stored server-side in Moodle configuration; never expose it to browsers or logs.', ''));
     $settings->add(new admin_setting_configtext('local_tlentry/importdomain', 'Primary email domain', 'Accounts ending in this domain are excluded from Clerk import. Default: truelearners.org.', 'truelearners.org', PARAM_TEXT));
     $settings->add(new admin_setting_configcheckbox('local_tlentry/importpasswordhashes', 'Import compatible password hashes', 'Legacy option retained for settings compatibility. The automatic importer only transfers recognized bcrypt digests; otherwise it creates a passwordless Clerk user when the Clerk sign-in configuration supports a non-password method.', 1));
-    $settings->add(new admin_setting_configcheckbox('local_tlentry/showgoogle', 'Show Google sign-in option', 'Optional alternate sign-in for Student / Family. Disabled by default because Clerk is the primary student/family provider.', 0));
+    $settings->add(new admin_setting_configcheckbox('local_tlentry/showgoogle', 'Show Google sign-in option', 'Show Google as a Student / Family sign-in choice when its Moodle OAuth issuer is configured.', 1));
     $settings->add(new admin_setting_configcheckbox('local_tlentry/showoldlogin', 'Show old Moodle login link', 'Show the fallback link at the bottom of the gateway.', 1));
     $settings->add(new admin_setting_description('local_tlentry/importlink', 'Account migration', html_writer::link(new moodle_url('/local/tlentry/import.php'), 'Open Clerk account importer')));
 
