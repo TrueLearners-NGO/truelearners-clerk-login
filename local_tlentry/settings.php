@@ -50,4 +50,11 @@ if ($hassiteconfig) {
             $settings->add(new admin_setting_description('local_tlentry/' . $key . 'issuerwarning', '', html_writer::tag('span', get_string('issuerwarning', 'local_tlentry'), ['class' => 'alert alert-warning'])));
         }
     }
+
+    $settings->add(new admin_setting_heading('local_tlentry/carouselheading',get_string('carousel','local_tlentry'),''));
+    $settings->add(new admin_setting_configcheckbox('local_tlentry/carouselenabled',get_string('carouselenabled','local_tlentry'),'',0));
+    $settings->add(new admin_setting_configstoredfile('local_tlentry/carouselimages',get_string('carouselimages','local_tlentry'),get_string('carouselhelp','local_tlentry'),'carousel',0,['maxfiles'=>-1,'maxbytes'=>10485760,'accepted_types'=>['.jpg','.jpeg','.png','.webp']]));
+    $settings->add(new admin_setting_configtextarea('local_tlentry/carouselcaptions',get_string('carouselcaptions','local_tlentry'),get_string('captionformat','local_tlentry'),'',PARAM_TEXT));
+    $settings->add(new admin_setting_configcheckbox('local_tlentry/testimonialsenabled',get_string('testimonials','local_tlentry'),get_string('testimonialshelp','local_tlentry'),0));
+    $settings->add(new admin_setting_configtextarea('local_tlentry/testimonials',get_string('testimonialtext','local_tlentry'),get_string('testimonialformat','local_tlentry'),'',PARAM_TEXT));
 }

@@ -1,32 +1,26 @@
-name: Package Moodle plugin release
-
+name: Package Moodle login gateway
 on:
   push:
-    tags:
-      - "v*"
-
+    branches: [main]
+    paths: [local_tlentry/version.php]
+  workflow_dispatch:
 permissions:
   contents: write
-
 jobs:
   package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate plugin structure
-        run: |
-          test -f local_tlentry/version.php
-          test -f local_tlentry/index.php
-          test -f local_tlentry/db/install.php
-          find local_tlentry -name '*.php' -print0 | xargs -0 -n1 php -l
-      - name: Build installable ZIP
-        run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          mkdir -p dist
-          zip -r "dist/truelearners-login-gateway-${VERSION}.zip" local_tlentry
-          unzip -t "dist/truelearners-login-gateway-${VERSION}.zip"
-      - name: Publish release with package
-        uses: softprops/action-gh-release@v2
+      - name: Validate PHP
+        run: find local_tlentry -name '*.php' -print0 | xargs -0 -n1 php -l
+      - uses: actions/setup-node@v4
         with:
-          generate_release_notes: true
-          files: dist/truelearners-login-gateway-*.zip
+          node-version: '24'
+      - name: Verify gateway template routes
+        run: npm install --no-save --prefix tests @php-wasm/node@3.1.71 @php-wasm/universal@3.1.71 && node tests/login-gateway.mjs
+      - name: Build Moodle installer
+        run: python3 scripts/package-login.py
+      - name: Publish login ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create login-2026122800 dist/local-tlentry-2026122800.zip --target "$GITHUB_SHA" --title "TrueLearners login gateway 1.8.0 staging beta" --notes-file RELEASE.md

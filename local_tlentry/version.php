@@ -9,7 +9,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_tlentry';
-$plugin->version = 2026120301;
+$plugin->version = 2026122800;
 $plugin->requires = 2024100700; // Moodle 4.5.
-$plugin->release = '1.7.1 PROD';
-$plugin->maturity = MATURITY_STABLE;
+$plugin->release = '1.8.0';
+$plugin->maturity = MATURITY_BETA;

@@ -7,5 +7,5 @@ defined('MOODLE_INTERNAL') || die();
 function xmldb_local_tlentry_install(): void {
     set_config('autoimportenabled', 1, 'local_tlentry');
     set_config('importdomain', 'truelearners.org', 'local_tlentry');
-    \\core\\task\\manager::queue_adhoc_task(new \\local_tlentry\\task\\auto_import_accounts());
+    \core\task\manager::queue_adhoc_task(new \local_tlentry\task\auto_import_accounts());
 }

@@ -27,3 +27,9 @@ function local_tlentry_after_config(): void {
         $CFG->alternateloginurl = rtrim($CFG->wwwroot, '/') . '/local/tlentry/index.php';
     }
 }
+
+function local_tlentry_pluginfile($course,$cm,$context,$filearea,$args,$forcedownload,array $options=[]){
+ if($context->contextlevel!==CONTEXT_SYSTEM||$filearea!=='carousel'||!get_config('local_tlentry','carouselenabled')||(int)array_shift($args)!==0)return false;
+ $name=array_pop($args);$filepath='/'.($args?implode('/',$args).'/':'');$file=get_file_storage()->get_file($context->id,'local_tlentry','carousel',0,$filepath,$name);
+ if(!$file||!in_array($file->get_mimetype(),['image/jpeg','image/png','image/webp']))return false;send_stored_file($file,3600,0,false,$options);
+}

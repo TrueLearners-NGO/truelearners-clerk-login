@@ -12,7 +12,7 @@ function xmldb_local_tlentry_upgrade(int $oldversion): bool {
         if (!get_config('local_tlentry', 'importdomain')) {
             set_config('importdomain', 'truelearners.org', 'local_tlentry');
         }
-        \\core\\task\\manager::queue_adhoc_task(new \\local_tlentry\\task\\auto_import_accounts());
+        \core\task\manager::queue_adhoc_task(new \local_tlentry\task\auto_import_accounts());
         upgrade_plugin_savepoint(true, 2026120300, 'local', 'tlentry');
     }
     if ($oldversion < 2026120301) {

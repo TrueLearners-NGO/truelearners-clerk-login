@@ -22,3 +22,9 @@ Push a version tag such as `v1.8.0`. The workflow validates the Moodle plugin st
 ## Production safety
 
 PHP lint and ZIP integrity are not end-to-end authentication tests. Test on staging Moodle 4.5 with the actual Google, Clerk, and Auth0/Okta issuer configuration before production use. Never commit API keys, OAuth client secrets, tokens, or real user data.
+
+## 1.8.0 development release
+
+The new two-column gateway retains existing native issuer/session-key routing and Auth0→Okta staff login. Moodle username/password and the wide “Login the old way” fallback remain available. Photo uploads and testimonials are optional and disabled by default; configure them under the existing local plugin settings. Empty sections are omitted. No provider keys or importer tasks are changed by the redesign.
+
+Build with `python3 scripts/package-login.py`; the installable root is `tlentry/`, matching the component `local_tlentry` and Moodle's local plugin directory. The repository source folder remains `local_tlentry/` for continuity. This fixes the earlier packaging folder mismatch. Test the actual configured identity providers on staging before installation; template tests do not authenticate a user.
